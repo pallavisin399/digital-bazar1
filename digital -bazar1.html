@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Digital Bazaar</title>
+
+<style>
+
+/* Login Page */
+#loginPage{
+    text-align:center;
+    margin-top:100px;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+}
+
+button{
+    padding:8px 12px;
+    margin:5px;
+    cursor:pointer;
+}
+
+/* Shop Page */
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+.dark-theme{
+    background:black;
+    color:white;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.product{
+    width:250px;
+    background:white;
+    margin:10px;
+    padding:15px;
+    border-radius:10px;
+}
+
+.dark-theme .product{
+    background:#222;
+    color:white;
+}
+
+.product img{
+    width:200px;
+    height:150px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+
+<h1>Digital Bazaar Login</h1>
+
+<input type="text" id="username"
+placeholder="Username">
+
+<br>
+
+<input type="password" id="password"
+placeholder="Password">
+
+<br>
+
+<button onclick="loginUser()">Login</button>
+
+<p id="msg"></p>
+
+</div>
+
+<!-- SHOP PAGE -->
+<div id="shopPage" style="display:none;">
+
+<h1>🛍️ Digital Bazaar</h1>
+
+<button onclick="logoutUser()">
+Logout
+</button>
+
+<button onclick="toggleTheme()">
+Theme
+</button>
+
+<div class="container" id="products"></div>
+
+<h2>🛒 Cart</h2>
+<div id="cart"></div>
+
+<h2>❤️ Wishlist</h2>
+<div id="wishlist"></div>
+
+</div>
+
+<script>
+
+// Login
+function loginUser(){
+
+let u=document.getElementById("username").value;
+let p=document.getElementById("password").value;
+
+if(u!="" && p!=""){
+
+document.getElementById("loginPage").style.display="none";
+
+document.getElementById("shopPage").style.display="block";
+
+}else{
+
+document.getElementById("msg").innerHTML =
+"Enter Username & Password";
+}
+}
+
+// Logout
+function logoutUser(){
+
+document.getElementById("shopPage").style.display="none";
+
+document.getElementById("loginPage").style.display="block";
+}
+
+// Theme
+function toggleTheme(){
+document.body.classList.toggle("dark-theme");
+}
+
+// 21 Products
+const products = [
+
+{
+name:"Smartphone",
+price:"₹20000",
+rating:"4.5",
+img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+},
+
+{
+name:"Laptop",
+price:"₹55000",
+rating:"4.8",
+img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853"
+},
+
+{
+name:"Smart Watch",
+price:"₹4000",
+rating:"4.6",
+img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30"
+},
+{
+name:"Smartphone",
+price:"₹20,000",
+rating:"4.5",
+img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"
+},
+
+{
+name:"Laptop",
+price:"₹55,000",
+rating:"4.8",
+img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400"
+},
+
+{
+name:"Smart Watch",
+price:"₹4,000",
+rating:"4.6",
+img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+},
+
+{
+name:"Tablet",
+price:"₹15,000",
+rating:"4.3",
+img:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400"
+},
+
+{
+name:"Bluetooth Speaker",
+price:"₹3,000",
+rating:"4.7",
+img:"https://images.unsplash.com/photo-1589003077984-894e133dabab?w=400"
+},
+
+{
+name:"Camera",
+price:"₹40,000",
+rating:"4.6",
+img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400"
+},
+
+{
+name:"Printer",
+price:"₹8,000",
+rating:"4.2",
+img:"https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=400"
+},
+
+{
+name:"Drone",
+price:"₹30,000",
+rating:"4.8",
+img:"https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400"
+},
+
+{
+name:"Gaming Laptop",
+price:"₹85,000",
+rating:"4.9",
+img:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400"
+},
+
+{
+name:"Wireless Earbuds",
+price:"₹2,500",
+rating:"4.4",
+img:"https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400"
+},
+
+{
+name:"Power Bank",
+price:"₹1,500",
+rating:"4.5",
+img:"https://images.unsplash.com/photo-1609592806596-b43d8f8f6e73?w=400"
+}
+
+
+// Add 18 more products here
+];
+
+// Display Products
+let output="";
+
+products.forEach((p,i)=>{
+
+output += `
+<div class="product">
+
+<img src="${p.img}">
+
+<h3>${p.name}</h3>
+
+<p>${p.price}</p>
+
+<p id="r${i}">
+⭐ ${p.rating}
+</p>
+
+<p>
+Image Source:
+${p.img}
+</p>
+
+<button onclick="changeRating(${i})">
+Rating
+</button>
+
+<button onclick="addCart('${p.name}')">
+Add Cart
+</button>
+
+<button onclick="addWish('${p.name}')">
+Wishlist
+</button>
+
+</div>
+`;
+});
+
+document.getElementById("products").innerHTML =
+output;
+
+// Cart
+function addCart(name){
+
+document.getElementById("cart").innerHTML +=
+"<p>"+name+
+" ✅ Ordered Successfully</p>";
+}
+
+// Wishlist
+function addWish(name){
+
+document.getElementById("wishlist").innerHTML +=
+"<div>"+name+
+" <button onclick='this.parentElement.remove()'>Remove</button></div>";
+}
+
+// Rating
+function changeRating(i){
+
+let r=prompt("Enter rating");
+
+if(r>=1 && r<=5){
+
+document.getElementById("r"+i).innerHTML=
+"⭐ "+r;
+}
+}
+
+</script>
+
+</body>
+</html>
